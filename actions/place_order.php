@@ -1,0 +1,60 @@
+
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/../classes/order_class.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../login.php');
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ../checkout.php');
+    exit;
+}
+
+$delivery_method = $_POST['delivery_method'] ?? '';
+$delivery_address = trim($_POST['delivery_address'] ?? '');
+$customer_note = trim($_POST['customer_note'] ?? '');
+
+if (!in_array($delivery_method, ['pickup', 'delivery'], true)) {
+    header('Location: ../checkout.php?error=order');
+    exit;
+}
+
+if ($delivery_method === 'delivery' && $delivery_address === '') {
+    header('Location: ../checkout.php?error=delivery');
+    exit;
+}
+
+$orderModel = new order_class();
+
+$result = $orderModel->place_order(
+    (int) $_SESSION['user_id'],
+    $delivery_method,
+    $delivery_address,
+    $customer_note
+);
+
+if ($result['success']) {
+    header(
+        'Location: ../order_confirmation.php?id=' .
+        (int) $result['order_id']
+    );
+    exit;
+}
+
+$error = 'order';
+
+if (strpos($result['message'], 'empty') !== false) {
+    $error = 'empty';
+} elseif (strpos($result['message'], 'available') !== false) {
+    $error = 'stock';
+}
+
+header('Location: ../checkout.php?error=' . $error);
+exit;
+?>

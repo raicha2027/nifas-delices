@@ -1,0 +1,25 @@
+# Sensitive configuration files
+core/db_cred.php
+core/paystack_config.php
+.env
+.env.*
+
+# Database exports
+*.sql
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Customer-uploaded images
+uploads/*
+!uploads/.gitkeep
