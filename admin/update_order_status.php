@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 30%
+Independent contribution: 70%
+
+AI provided assistance with reviewing and correcting parts of the
+order status update code.
+
+I independently decided which order statuses the administrator
+should manage, reviewed the implementation and tested it.
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/db_class.php';
 require_once __DIR__ . '/../core/functions.php';
@@ -49,6 +63,7 @@ try {
         FROM final_order
         WHERE order_id = ?
     ");
+
     $check->execute([$order_id]);
 
     if (!$check->fetch(PDO::FETCH_ASSOC)) {
@@ -56,24 +71,20 @@ try {
         exit;
     }
 
-    // Do not allow unpaid orders to be marked as completed.
+    // Only allow completed status when a successful payment exists.
     if ($status === 'completed') {
 
         $paymentCheck = $db->prepare("
-            SELECT status
+            SELECT payment_id
             FROM final_payment
             WHERE order_id = ?
-            ORDER BY created_at DESC
+              AND payment_status = 'successful'
             LIMIT 1
         ");
 
         $paymentCheck->execute([$order_id]);
-        $payment = $paymentCheck->fetch(PDO::FETCH_ASSOC);
 
-        if (
-            !$payment ||
-            strtolower((string)$payment['status']) !== 'successful'
-        ) {
+        if (!$paymentCheck->fetch(PDO::FETCH_ASSOC)) {
             header(
                 "Location: order_details.php?id=" .
                 $order_id . "&error=unpaid"

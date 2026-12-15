@@ -1,5 +1,20 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI assisted with writing and correcting parts of the custom cake request
+code, including form processing and debugging.
+
+I independently provided the requirements for submitting custom cake
+requests, decided what details customers should provide, guided the
+development process, reviewed the code and tested the feature.
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI assisted with writing and correcting parts of the product addition
+code, including database operations and form processing.
+
+I independently provided the product management requirements, decided
+what information should be collected, reviewed the code and tested it.
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/product_class.php';
 require_once __DIR__ . '/../classes/category_class.php';
@@ -187,7 +201,7 @@ include __DIR__ . '/../views/header.php';
 
         <form
             method="POST"
-            action="/nifas-delices/admin/add_product.php"
+            action="/~raicha.ibrahim/E-commerce/nifas-delices/admin/add_product.php"
             enctype="multipart/form-data"
         >
             <input

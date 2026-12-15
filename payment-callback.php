@@ -1,5 +1,28 @@
 
 <?php
+
+
+/*
+AI DECLARATION
+
+AI contribution: 50%
+Independent contribution: 50%
+
+AI-assisted sections:
+AI was used to assist with implementing Paystack integration,
+writing and correcting payment processing code, handling
+payment responses and resolving errors during testing.
+
+My contribution:
+I provided the payment requirements and guided the integration
+process. I decided how payment should work within the ordering
+process, reviewed the implementation and tested successful
+and failed payment scenarios. I also ensured that website prices
+and delivery charges were displayed in FCFA because the business
+operates in Niger, while Paystack was used in test mode.
+
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -18,12 +41,10 @@ $payment = null;
 
 if ($reference !== '') {
 
-    // Find the payment record in our database.
     $payment = $orderModel->get_payment_by_reference($reference);
 
     if ($payment) {
 
-        // Payment was already successfully processed.
         if ($payment['payment_status'] === 'successful') {
 
             $status = 'success';
@@ -32,7 +53,7 @@ if ($reference !== '') {
         } elseif ($payment['payment_status'] === 'failed') {
 
             $status = 'failed';
-            $message = 'This payment was unsuccessful. Your order was cancelled.';
+            $message = 'This payment attempt was unsuccessful. Your order has not been cancelled. You can try paying again from My Orders.';
 
         } else {
 
@@ -47,7 +68,7 @@ if ($reference !== '') {
                 error_log('Could not initialize cURL for Paystack verification.');
 
                 $status = 'pending';
-                $message = 'We could not connect to Paystack. Please try again shortly.';
+                $message = 'We could not connect to Paystack. Please check your orders again shortly.';
 
             } else {
 
@@ -86,22 +107,22 @@ if ($reference !== '') {
                             $payment['amount']
                         );
 
-                        // Check transaction amount.
+                        // Verify the amount.
                         $amountMatches =
                             isset($transaction['amount']) &&
                             (int) $transaction['amount'] === $expectedAmount;
 
-                        // Check transaction currency.
+                        // Verify the currency.
                         $currencyMatches =
                             isset($transaction['currency']) &&
                             $transaction['currency'] === PAYSTACK_CURRENCY;
 
-                        // Check payment reference.
+                        // Verify the payment reference.
                         $referenceMatches =
                             isset($transaction['reference']) &&
                             $transaction['reference'] === $reference;
 
-                        // Check order information sent in Paystack metadata.
+                        // Verify the order information.
                         $metadata = $transaction['metadata'] ?? [];
 
                         $metadataMatches =
@@ -111,8 +132,6 @@ if ($reference !== '') {
                             (int) $metadata['order_id'] === (int) $payment['order_id'] &&
                             (string) $metadata['order_number'] === (string) $payment['order_number'];
 
-                        // All transaction details must match before
-                        // changing the payment or order status.
                         $detailsMatch =
                             $amountMatches &&
                             $currencyMatches &&
@@ -131,7 +150,7 @@ if ($reference !== '') {
 
                         } elseif ($transaction['status'] === 'success') {
 
-                            // Confirm the order only after all checks pass.
+                            // Only confirm after all verification checks pass.
                             if ($orderModel->mark_payment_successful($reference)) {
 
                                 $status = 'success';
@@ -140,7 +159,12 @@ if ($reference !== '') {
                             } else {
 
                                 $status = 'error';
-                                $message = 'Your payment was received, but we could not update your order. Please contact Nifa\'s Délices.';
+                                $message = 'Paystack reports that your payment was successful, but we could not complete your order update. Please contact Nifa\'s Délices before making another payment.';
+
+                                error_log(
+                                    'Paystack payment succeeded but order update failed. Reference: ' .
+                                    $reference
+                                );
                             }
 
                         } elseif (
@@ -151,28 +175,31 @@ if ($reference !== '') {
                             )
                         ) {
 
-                            // Only mark payment failed when all details match.
+                            // Only release the reservation after Paystack
+                            // confirms the transaction status and all details match.
                             if ($orderModel->mark_payment_failed($reference)) {
 
                                 $status = 'failed';
-                                $message = 'Your payment was not completed. Your order has been cancelled.';
+                                $message = 'This payment attempt was not completed. Your order remains pending, and you can try paying again from My Orders.';
 
                             } else {
 
-                                $status = 'error';
-                                $message = 'We could not update your order status. Please contact Nifa\'s Délices.';
+                                // Do not release stock if another payment
+                                // attempt is still pending.
+                                $status = 'pending';
+                                $message = 'This payment attempt could not be closed yet. Another payment attempt may still be processing. Please check My Orders again shortly.';
                             }
 
                         } else {
 
                             $status = 'pending';
-                            $message = 'Your payment is still being processed. Please check your orders again shortly.';
+                            $message = 'Your payment is still being processed. Please check My Orders again shortly.';
                         }
 
                     } else {
 
-                        $status = 'error';
-                        $message = 'Paystack returned an invalid verification response. Please try again later.';
+                        $status = 'pending';
+                        $message = 'Paystack returned an invalid verification response. Please check your orders again shortly.';
                     }
 
                 } else {
@@ -185,7 +212,7 @@ if ($reference !== '') {
                     );
 
                     $status = 'pending';
-                    $message = 'We could not reach Paystack to verify your payment. Please refresh this page shortly.';
+                    $message = 'We could not reach Paystack to verify your payment. Your payment status has not been changed. Please check again shortly.';
                 }
             }
         }
@@ -197,7 +224,7 @@ if ($reference !== '') {
     }
 }
 
-// Show order details only to the customer who owns the order.
+// Show order information only to the customer who owns the order.
 $isOrderOwner = (
     $payment &&
     isset($_SESSION['user_id']) &&
@@ -253,9 +280,19 @@ require_once __DIR__ . '/views/header.php';
 
             <p><?= e($message) ?></p>
 
-            <a href="products.php" class="btn-primary">
-                Continue Shopping
-            </a>
+            <?php if ($isOrderOwner): ?>
+
+                <a href="my-orders.php" class="btn-primary">
+                    Return to My Orders
+                </a>
+
+            <?php else: ?>
+
+                <a href="login.php" class="btn-primary">
+                    Login to View Your Order
+                </a>
+
+            <?php endif; ?>
 
         <?php elseif ($status === 'pending'): ?>
 
@@ -265,9 +302,19 @@ require_once __DIR__ . '/views/header.php';
 
             <p><?= e($message) ?></p>
 
-            <a href="my-orders.php" class="btn-primary">
-                Check My Orders
-            </a>
+            <?php if ($isOrderOwner): ?>
+
+                <a href="my-orders.php" class="btn-primary">
+                    Check My Orders
+                </a>
+
+            <?php else: ?>
+
+                <a href="login.php" class="btn-primary">
+                    Login to View Your Order
+                </a>
+
+            <?php endif; ?>
 
         <?php else: ?>
 
@@ -277,9 +324,19 @@ require_once __DIR__ . '/views/header.php';
 
             <p><?= e($message) ?></p>
 
-            <a href="my-orders.php" class="btn-primary">
-                View My Orders
-            </a>
+            <?php if ($isOrderOwner): ?>
+
+                <a href="my-orders.php" class="btn-primary">
+                    View My Orders
+                </a>
+
+            <?php else: ?>
+
+                <a href="login.php" class="btn-primary">
+                    Login to View Your Order
+                </a>
+
+            <?php endif; ?>
 
         <?php endif; ?>
 

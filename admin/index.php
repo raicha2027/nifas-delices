@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 30%
+Independent contribution: 70%
+
+AI assisted with reviewing and correcting parts of the admin
+homepage code.
+
+I independently decided what information and management options
+should appear on the dashboard, reviewed the code and tested it.
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/db_class.php';
 require_once __DIR__ . '/../core/functions.php';
@@ -75,6 +89,12 @@ include __DIR__ . '/../views/header.php';
                 <h3>Manage Products</h3>
                 <p>Add new products, upload photos, edit prices and update availability.</p>
                 <span>Manage Products →</span>
+            </a>
+
+            <a href="categories.php" class="admin-action-card">
+                <h3>Manage Categories</h3>
+                <p>Add, edit and remove product categories.</p>
+                <span>Manage Categories →</span>
             </a>
 
             <a href="orders.php" class="admin-action-card">

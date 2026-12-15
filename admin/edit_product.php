@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI assisted with writing and correcting parts of the product editing
+code, including form processing and database updates.
+
+I independently provided the requirements for editing products,
+reviewed the code and tested the functionality.
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/db_class.php';
 require_once __DIR__ . '/../core/functions.php';
@@ -273,7 +287,7 @@ include __DIR__ . '/../views/header.php';
 
         <form
             method="POST"
-            action="/nifas-delices/admin/edit_product.php?id=<?= (int)$product_id ?>"
+            action="/~raicha.ibrahim/E-commerce/nifas-delices/admin/edit_product.php?id=<?= (int)$product_id ?>"
             enctype="multipart/form-data"
             class="admin-product-form"
         >
@@ -356,7 +370,7 @@ include __DIR__ . '/../views/header.php';
 
                 <?php if (!empty($product['product_image'])): ?>
                     <img
-                        src="/nifas-delices/<?= e(ltrim($product['product_image'], '/')) ?>"
+                       src="/~raicha.ibrahim/E-commerce/nifas-delices/<?= e(ltrim($product['product_image'], '/')) ?>"
                         alt="Current product image"
                         style="width:150px; height:150px; object-fit:contain; display:block; margin:10px 0;"
                     >

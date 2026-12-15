@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI assisted with writing and correcting parts of the order details
+code, including retrieving and displaying order information.
+
+I independently provided the order management requirements,
+reviewed the implementation and tested the page.
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/order_class.php';
 require_once __DIR__ . '/../core/functions.php';
@@ -44,7 +58,7 @@ $isPaid = strtolower((string)$paymentStatus) === 'successful';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Details - Nifa's Délices</title>
-    <link rel="stylesheet" href="/nifas-delices/css/style.css">
+    <link rel="stylesheet" href="/~raicha.ibrahim/E-commerce/nifas-delices/css/style.css">
 </head>
 <body>
 
@@ -189,7 +203,7 @@ $isPaid = strtolower((string)$paymentStatus) === 'successful';
 
         <?php endif; ?>
 
-        <form action="/nifas-delices/admin/update_order_status.php" method="POST">
+        <form action="/~raicha.ibrahim/E-commerce/nifas-delices/admin/update_order_status.php" method="POST">
 
             <input
                 type="hidden"

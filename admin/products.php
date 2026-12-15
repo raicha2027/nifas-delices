@@ -1,5 +1,27 @@
 
 <?php
+
+
+/*
+AI DECLARATION
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting PHP code
+for the admin dashboard, product management and category
+management. AI also helped with database queries and debugging.
+
+My contribution:
+I provided the requirements for the admin functions and
+guided how the owner should manage products, categories,
+prices and stock. I used ideas from my Shoppn lab to guide
+the application structure, made decisions about the features,
+reviewed the code and tested the admin functions.
+
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/db_class.php';
 require_once __DIR__ . '/../core/functions.php';
@@ -105,7 +127,7 @@ include __DIR__ . '/../views/header.php';
 
                                         <img
                                             class="admin-product-image"
-                                            src="/nifas-delices/<?= e(ltrim($product['product_image'], '/')) ?>"
+                                            src="/~raicha.ibrahim/E-commerce/nifas-delices/<?= e(ltrim($product['product_image'], '/')) ?>"
                                             alt="<?= e($product['product_name']) ?>"
                                         >
 

@@ -1,5 +1,30 @@
 
 <?php
+
+
+/*
+AI DECLARATION
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting some PHP
+code for order processing, checkout calculations, retrieving
+order information and displaying order details. AI also
+helped identify errors and suggest solutions during development.
+
+My contribution:
+I provided the requirements for how customers should place
+orders and track their purchases. I guided the implementation
+using ideas and examples from my Shoppn lab, made decisions
+about the order process, reviewed the code and tested the
+checkout and order management features to confirm they worked
+as expected.
+
+*/
+
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

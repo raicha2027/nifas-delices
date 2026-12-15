@@ -1,5 +1,28 @@
 
 <?php
+
+/*
+AI DECLARATION
+
+AI contribution: 35%
+Independent contribution: 65%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting some PHP code
+for customer registration, login validation, password hashing
+and session management. AI also helped identify errors and
+suggest possible solutions during development.
+
+My contribution:
+I provided the requirements and guided how the account
+management features should work. I also provided security
+requirements, including password hashing, reviewed the code,
+made decisions about the implementation and tested the
+registration, login and logout processes to ensure they worked
+as expected.
+
+*/
+
 session_start();
 
 require_once __DIR__ . '/classes/user_class.php';
@@ -8,9 +31,9 @@ require_once __DIR__ . '/core/functions.php';
 // Redirect users who are already logged in
 if (isset($_SESSION['user_id'])) {
     if (($_SESSION['role'] ?? '') === 'admin') {
-        header('Location: /nifas-delices/admin/index.php');
+        header('Location: /~raicha.ibrahim/E-commerce/nifas-delices/admin/index.php');
     } else {
-        header('Location: /nifas-delices/index.php');
+        header('Location: /~raicha.ibrahim/E-commerce/nifas-delices/index.php');
     }
     exit;
 }
@@ -43,9 +66,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['role'] = $user['role'];
 
             if ($user['role'] === 'admin') {
-                header('Location: /nifas-delices/admin/index.php');
+                header('Location: /~raicha.ibrahim/E-commerce/nifas-delices/admin/index.php');
             } else {
-                header('Location: /nifas-delices/index.php');
+                header('Location: /~raicha.ibrahim/E-commerce/nifas-delices/index.php');
             }
 
             exit;
@@ -70,7 +93,7 @@ include __DIR__ . '/views/header.php';
             <div class="form-error"><?php echo e($error); ?></div>
         <?php endif; ?>
 
-        <form method="POST" action="/nifas-delices/login.php">
+        <form method="POST" action="/~raicha.ibrahim/E-commerce/nifas-delices/login.php">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <label for="email">Email Address</label>
             <input

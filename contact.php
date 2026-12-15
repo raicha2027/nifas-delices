@@ -1,4 +1,18 @@
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 30%
+Independent contribution: 70%
+
+AI provided limited assistance with writing and correcting parts of the
+contact page code.
+
+I independently decided what contact information to display, provided
+the page requirements, reviewed the code and tested the page.
+*/
+
 require_once __DIR__ . '/core/contact_config.php';
 
 $pageTitle = "Contact Us | Nifa's Délices";

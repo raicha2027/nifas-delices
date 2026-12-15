@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+AI contribution: 40%
+Independent contribution: 60%
+
+AI assisted with writing and correcting parts of the order confirmation code,
+including displaying order information and debugging errors.
+
+I independently provided the requirements for order confirmation, guided the
+development process, made decisions about what customers should see after
+placing an order, reviewed the code, and tested the functionality.
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

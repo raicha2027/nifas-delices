@@ -1,6 +1,20 @@
 
 <?php
 
+/*
+AI Declaration:
+
+AI contribution: 20%
+Independent contribution: 80%
+
+AI provided limited assistance with reviewing and correcting the
+contact configuration code.
+
+I independently provided the contact details and requirements,
+reviewed the configuration and checked that the contact information
+was correct.
+*/
+
 // Nifa's Délices official Niger WhatsApp contact.
 define('BUSINESS_WHATSAPP_NUMBER', '22789516751');
 

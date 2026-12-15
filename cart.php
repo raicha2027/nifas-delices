@@ -1,5 +1,26 @@
 
 <?php
+
+/*
+AI DECLARATION
+
+AI contribution: 45%
+Independent contribution: 55%
+
+AI-assisted sections:
+AI was used to assist with database operations, debugging and 
+improving some application features. This helped with development 
+and error correction. However, the generated suggestions had to be 
+reviewed and tested to ensure they worked correctly.
+
+My contribution:
+I independently identified the requirements for these pages,
+decided how customers should use them, reviewed the code,
+tested the functionality and made final decisions about
+the implementation.
+
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

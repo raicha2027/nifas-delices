@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/db_class.php';
 
@@ -10,15 +11,18 @@ class product_class
         $this->db = db_connection::connect();
     }
 
-    // Get all available products
+    // Get all available products with stock remaining
     public function get_all_products()
     {
-        $sql = "SELECT p.*, c.category_name
+        $sql = "SELECT
+                    p.*,
+                    c.category_name,
+                    (p.stock_quantity - p.reserved_quantity) AS available_stock
                 FROM final_product p
                 LEFT JOIN final_category c
                     ON p.category_id = c.category_id
                 WHERE p.is_available = 1
-                AND p.stock_quantity > 0
+                  AND (p.stock_quantity - p.reserved_quantity) > 0
                 ORDER BY p.created_at DESC";
 
         return $this->db->query($sql)->fetchAll();
@@ -27,12 +31,16 @@ class product_class
     // Get featured products for the homepage
     public function get_featured_products()
     {
-        $sql = "SELECT p.*, c.category_name
+        $sql = "SELECT
+                    p.*,
+                    c.category_name,
+                    (p.stock_quantity - p.reserved_quantity) AS available_stock
                 FROM final_product p
                 LEFT JOIN final_category c
                     ON p.category_id = c.category_id
                 WHERE p.is_available = 1
-                AND p.is_featured = 1
+                  AND p.is_featured = 1
+                  AND (p.stock_quantity - p.reserved_quantity) > 0
                 ORDER BY p.created_at DESC";
 
         return $this->db->query($sql)->fetchAll();
@@ -41,12 +49,16 @@ class product_class
     // Get products under a particular category
     public function get_products_by_category($category_id)
     {
-        $sql = "SELECT p.*, c.category_name
+        $sql = "SELECT
+                    p.*,
+                    c.category_name,
+                    (p.stock_quantity - p.reserved_quantity) AS available_stock
                 FROM final_product p
                 LEFT JOIN final_category c
                     ON p.category_id = c.category_id
                 WHERE p.category_id = ?
-                AND p.is_available = 1
+                  AND p.is_available = 1
+                  AND (p.stock_quantity - p.reserved_quantity) > 0
                 ORDER BY p.product_name ASC";
 
         $stmt = $this->db->prepare($sql);
@@ -55,18 +67,22 @@ class product_class
         return $stmt->fetchAll();
     }
 
-    // Search available products, optionally within a category
+    // Search available products
     public function search_products($search = '', $category_id = 0)
     {
-        $search = trim((string) $search);
-        $category_id = (int) $category_id;
+        $search = trim((string)$search);
+        $category_id = (int)$category_id;
 
-        $sql = "SELECT p.*, c.category_name
+        $sql = "SELECT
+                    p.*,
+                    c.category_name,
+                    (p.stock_quantity - p.reserved_quantity) AS available_stock
                 FROM final_product p
                 LEFT JOIN final_category c
                     ON p.category_id = c.category_id
                 WHERE p.is_available = 1
-                AND p.stock_quantity > 0";
+                  AND (p.stock_quantity - p.reserved_quantity) > 0";
+
         $params = [];
 
         if ($category_id > 0) {
@@ -80,7 +96,9 @@ class product_class
                 OR p.description LIKE ?
                 OR c.category_name LIKE ?
             )";
+
             $term = '%' . $search . '%';
+
             $params[] = $term;
             $params[] = $term;
             $params[] = $term;
@@ -97,7 +115,10 @@ class product_class
     // Get one product using its ID
     public function get_product($product_id)
     {
-        $sql = "SELECT p.*, c.category_name
+        $sql = "SELECT
+                    p.*,
+                    c.category_name,
+                    (p.stock_quantity - p.reserved_quantity) AS available_stock
                 FROM final_product p
                 LEFT JOIN final_category c
                     ON p.category_id = c.category_id
@@ -119,10 +140,25 @@ class product_class
         $product_image,
         $is_featured = 0
     ) {
+        $stock_quantity = (int)$stock_quantity;
+
+        if ($stock_quantity < 0) {
+            return false;
+        }
+
         $sql = "INSERT INTO final_product
-                (category_id, product_name, description, price,
-                 stock_quantity, product_image, is_available, is_featured)
-                VALUES (?, ?, ?, ?, ?, ?, 1, ?)";
+                (
+                    category_id,
+                    product_name,
+                    description,
+                    price,
+                    stock_quantity,
+                    reserved_quantity,
+                    product_image,
+                    is_available,
+                    is_featured
+                )
+                VALUES (?, ?, ?, ?, ?, 0, ?, 1, ?)";
 
         $stmt = $this->db->prepare($sql);
 
@@ -140,6 +176,7 @@ class product_class
     }
 
     // Update an existing product
+    // Prevent stock from being set below the reserved quantity
     public function update_product(
         $product_id,
         $category_id,
@@ -150,7 +187,35 @@ class product_class
         $product_image,
         $is_featured
     ) {
-        $sql = "UPDATE final_product
+        $stock_quantity = (int)$stock_quantity;
+
+        if ($stock_quantity < 0) {
+            return false;
+        }
+
+        try {
+            $this->db->beginTransaction();
+
+            $stmt = $this->db->prepare("
+                SELECT reserved_quantity
+                FROM final_product
+                WHERE product_id = ?
+                FOR UPDATE
+            ");
+
+            $stmt->execute([$product_id]);
+            $product = $stmt->fetch();
+
+            if (
+                !$product ||
+                $stock_quantity < (int)$product['reserved_quantity']
+            ) {
+                $this->db->rollBack();
+                return false;
+            }
+
+            $stmt = $this->db->prepare("
+                UPDATE final_product
                 SET category_id = ?,
                     product_name = ?,
                     description = ?,
@@ -158,25 +223,44 @@ class product_class
                     stock_quantity = ?,
                     product_image = ?,
                     is_featured = ?
-                WHERE product_id = ?";
+                WHERE product_id = ?
+            ");
 
-        $stmt = $this->db->prepare($sql);
+            $stmt->execute([
+                $category_id,
+                $product_name,
+                $description,
+                $price,
+                $stock_quantity,
+                $product_image,
+                $is_featured,
+                $product_id
+            ]);
 
-        return $stmt->execute([
-            $category_id,
-            $product_name,
-            $description,
-            $price,
-            $stock_quantity,
-            $product_image,
-            $is_featured,
-            $product_id
-        ]);
+            $this->db->commit();
+
+            return true;
+
+        } catch (Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+
+            error_log("Update product error: " . $e->getMessage());
+
+            return false;
+        }
     }
 
     // Make a product available or unavailable
     public function set_product_availability($product_id, $is_available)
     {
+        $is_available = (int)$is_available;
+
+        if (!in_array($is_available, [0, 1], true)) {
+            return false;
+        }
+
         $sql = "UPDATE final_product
                 SET is_available = ?
                 WHERE product_id = ?";

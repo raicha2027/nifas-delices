@@ -1,4 +1,28 @@
 <?php
+
+
+/*
+AI DECLARATION
+
+AI contribution: 30%
+Independent contribution: 70%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting some PHP
+methods for handling user account information and communicating
+with the database. AI also helped identify errors and suggest
+solutions during development.
+
+My contribution:
+I provided the requirements for how customer accounts should
+be managed. I guided the implementation of user registration,
+login and account-related operations, including the security
+requirements I wanted, such as password hashing. I reviewed
+the code, made decisions about the implementation and tested
+the account functions to ensure they worked correctly.
+
+*/
+
 require_once __DIR__ . '/db_class.php';
 
 class user_class

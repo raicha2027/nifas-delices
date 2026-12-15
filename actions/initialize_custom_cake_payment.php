@@ -1,5 +1,28 @@
 
 <?php
+
+
+/*
+AI DECLARATION
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting PHP code
+that processes customer actions, including cart operations
+and form submissions. AI also helped identify errors and
+suggest solutions.
+
+My contribution:
+I provided the requirements for how customers should interact
+with the website and guided how these actions should work.
+I made decisions about the application flow, reviewed the code
+and tested the different actions to confirm they worked
+correctly.
+
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -195,7 +218,7 @@ $payload = [
     'amount' => $paystackAmount,
     'currency' => PAYSTACK_CURRENCY,
     'reference' => $reference,
-    'callback_url' => 'http://localhost/nifas-delices/custom-cake-payment-callback.php',
+    'callback_url' => 'http://169.239.251.102:442/~raicha.ibrahim/E-commerce/nifas-delices/custom-cake-payment-callback.php',
     'metadata' => [
         'custom_request_id' => $requestId,
         'user_id' => $userId,

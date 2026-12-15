@@ -1,5 +1,29 @@
 
 <?php
+
+
+/*
+AI DECLARATION
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting PHP code
+for submitting custom cake requests, handling reference image
+uploads, displaying requests and managing quotation details.
+AI also helped identify errors and suggest solutions.
+
+My contribution:
+I provided the idea and requirements for the customized cake
+ordering process. I decided what information customers should
+submit, how the owner should review requests, provide quotations
+and proposed dates, and how customers should respond to quotes.
+I guided the development, reviewed the code and tested the
+different stages of the request process.
+
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

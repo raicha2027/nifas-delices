@@ -1,3 +1,16 @@
+/*
+AI DECLARATION
+
+AI contribution: 30%
+Independent contribution: 70%
+
+AI assisted with writing and correcting parts of the JavaScript code,
+including interactive website behaviour and debugging.
+
+I independently provided the requirements for the website interactions,
+reviewed the code and tested the functionality.
+*/
+
 (function () {
     var toggle = document.querySelector('.nav-toggle');
     var mainNav = document.querySelector('.main-nav');

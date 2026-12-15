@@ -1,5 +1,26 @@
 <?php
 
+
+/*
+AI DECLARATION
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting shared
+PHP functions, access-control logic and configuration code.
+AI also helped explain errors and suggest corrections.
+
+My contribution:
+I provided the requirements for shared application functions
+and security controls. I guided how customer and admin access
+should be handled, reviewed the code and tested the functions
+to ensure they supported the application correctly.
+
+*/
+
+
 function e($value)
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');

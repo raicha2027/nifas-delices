@@ -1,5 +1,29 @@
 <?php
 
+
+/*
+AI DECLARATION
+
+AI contribution: 35%
+Independent contribution: 65%
+
+AI-assisted sections:
+AI was used to assist with writing and correcting some PHP
+class methods, database operations and application logic.
+AI also helped identify errors and suggest solutions during
+development.
+
+My contribution:
+I provided the system requirements and guided how the
+different classes should work together. I used the structure
+and ideas from my Shoppn lab as a reference, decided how
+database operations and application processes should be
+handled, reviewed the code and tested the implemented
+functions.
+
+*/
+
+
 require_once __DIR__ . '/../core/db_cred.php';
 
 class db_connection

@@ -1,5 +1,25 @@
 
 <?php
+/*
+AI DECLARATION
+
+AI contribution: 50%
+Independent contribution: 50%
+
+AI-assisted sections:
+AI was used to assist with database operations, debugging and 
+improving some application features. This helped with development 
+and error correction. However, the generated suggestions had to be 
+reviewed and tested to ensure they worked correctly.
+
+My contribution:
+I independently identified the requirements for these pages,
+decided how customers should use them, reviewed the code,
+tested the functionality and made final decisions about
+the implementation.
+
+*/
+
 require_once 'classes/product_class.php';
 require_once 'classes/category_class.php';
 

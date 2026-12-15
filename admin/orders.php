@@ -1,5 +1,21 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 40%
+Independent contribution: 60%
+
+
+AI assisted with writing and correcting parts of the order
+management code and database operations.
+
+I independently provided the requirements for managing customer
+orders, guided the development, reviewed the code and tested it.
+*/
+
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/order_class.php';
 require_once __DIR__ . '/../core/functions.php';
@@ -16,7 +32,7 @@ $pageTitle = "Manage Orders";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> - Nifa's Délices</title>
-    <link rel="stylesheet" href="/nifas-delices/css/style.css">
+    <link rel="stylesheet" href="/~raicha.ibrahim/E-commerce/nifas-delices/css/style.css">
 </head>
 <body>
 

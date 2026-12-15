@@ -1,0 +1,5 @@
+
+Options -Indexes
+
+# Block access to Git repository files
+RedirectMatch 404 /\.git

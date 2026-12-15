@@ -1,5 +1,21 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 40%
+Independent contribution: 60%
+
+AI assisted with writing and correcting parts of the custom cake
+request update code, including updating request information and statuses.
+
+I independently provided the requirements for managing custom cake
+requests, decided how the request process should work, reviewed the
+code and tested the functionality.
+*/
+
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/db_class.php';
 require_once __DIR__ . '/../core/functions.php';

@@ -82,7 +82,7 @@ To access the local application, visit:
 
 Admin login page:
 
-`http://localhost/nifas-delices/login.php`
+`http://169.239.251.102:442/~raicha.ibrahim/E-commerce/nifas-delices/login.php`
 
 Admin credentials are provided separately in the project report.
 

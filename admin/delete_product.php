@@ -1,5 +1,19 @@
 
 <?php
+
+/*
+AI Declaration:
+
+AI contribution: 30%
+Independent contribution: 70%
+
+AI provided assistance with reviewing and correcting parts of the
+product deletion code.
+
+I independently decided how product deletion should work, reviewed
+the implementation and tested the functionality.
+*/
+
 require_once __DIR__ . '/../core/admin_auth.php';
 require_once __DIR__ . '/../classes/db_class.php';
 require_once __DIR__ . '/../core/functions.php';
